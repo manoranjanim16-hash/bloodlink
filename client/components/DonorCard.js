@@ -1,0 +1,3 @@
+export default function DonorCard({ donor }) {
+  return <article className="card donor-card"><div className="blood-mark">{donor.bloodGroup || '—'}</div><div><h3>{donor.name}</h3><p>{[donor.city, donor.district, donor.state].filter(Boolean).join(', ') || 'Location not provided'}</p><p>{donor.phone ? <a href={`tel:${donor.phone}`}>{donor.phone}</a> : 'Sign in to view contact details'}</p><small>Last donation: {donor.lastDonationDate ? new Date(donor.lastDonationDate).toLocaleDateString() : 'Not recorded'}</small></div><span className={`availability ${donor.available ? 'is-available' : ''}`}>{donor.available ? 'Available' : 'Not listed'}</span></article>;
+}
